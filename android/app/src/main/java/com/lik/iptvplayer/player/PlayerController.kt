@@ -304,6 +304,18 @@ class PlayerController(
                     video = buildString {
                         append(shortCodec(videoMime))
                         if (format.width > 0 && format.height > 0) append(" ${format.width}×${format.height}")
+                        // 1080P 只是几何尺寸，人物发糊主要看码率。把码率摆到设置→诊断行，
+                        // 一眼就能分清「低码率源」和「电视上采样」。
+                        //
+                        // 取值边界要如实反映：HLS 多码率流这里读到的是 playlist 标称带宽；
+                        // 国内 IPTV 常见的单路 TS 流不带码率元数据（averageBitrate = -1），
+                        // 这时显示「码率未标注」，不拿估算值冒充真实码率。
+                        val bps = format.averageBitrate
+                        if (bps > 0) {
+                            append(" %.1fMbps".format(java.util.Locale.US, bps / 1_000_000f))
+                        } else {
+                            append(" 码率未标注")
+                        }
                     }
                 }
                 C.TRACK_TYPE_AUDIO -> {
