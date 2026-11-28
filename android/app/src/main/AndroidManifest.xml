@@ -20,34 +20,40 @@
         android:usesCleartextTraffic="true"
         android:supportsRtl="true">
 
-        <!-- 手机入口。
-             configChanges 必须声明：切全屏时改 requestedOrientation，若走默认重建流程，
-             Activity 会销毁并释放播放器，表现为切全屏黑屏、进度归零。 -->
+        <!-- 唯一桌面入口：两个 category 挂同一个 Activity，系统按组件去重，
+             雷鸟这类桌面只显示一个图标（答题锁同款做法）。EntryActivity 只做转发。 -->
         <activity
-            android:name=".ui.mobile.MobileActivity"
+            android:name=".EntryActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density">
+            android:icon="@mipmap/ic_launcher"
+            android:banner="@drawable/tv_banner"
+            android:theme="@style/Theme.IPTVPlayer">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- TV 入口：缺了 LEANBACK_LAUNCHER，应用不会出现在电视主屏 -->
+        <!-- 手机 Activity 本体。configChanges 必须声明：切全屏时改 requestedOrientation，
+             若走默认重建流程，Activity 会销毁并释放播放器，表现为切全屏黑屏、进度归零。 -->
+        <activity
+            android:name=".ui.mobile.MobileActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" />
+
+        <!-- TV Activity 本体。缺了 LEANBACK_LAUNCHER 应用不会出现在电视主屏，
+             现在由上面的 EntryActivity 统一持有。 -->
         <activity
             android:name=".ui.tv.TvActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/app_name"
             android:theme="@style/Theme.IPTVPlayer.TV"
             android:banner="@drawable/tv_banner"
             android:screenOrientation="landscape"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density" />
 
         <!-- 安装包要用 content:// 交给系统安装器；Android 7+ 直接给 file:// 会闪退 -->
         <provider
