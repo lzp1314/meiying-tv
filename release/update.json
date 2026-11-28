@@ -1,10 +1,10 @@
 {
-  "versionCode": 38,
-  "versionName": "0.6.2",
-  "apk": "https://gitee.com/lzp-zl/meiying-tv/releases/download/v0.6.2/iptv-player-0.6.2.apk",
+  "versionCode": 39,
+  "versionName": "0.6.3",
+  "apk": "https://gitee.com/lzp-zl/meiying-tv/releases/download/v0.6.3/iptv-player-0.6.3.apk",
   "apkFallback": [
-    "https://github.com/lzp1314/meiying-tv/releases/download/v0.6.2/iptv-player-0.6.2.apk"
+    "https://github.com/lzp1314/meiying-tv/releases/download/v0.6.3/iptv-player-0.6.3.apk"
   ],
-  "sha256": "d061bcb1f357fc6c5a6d9e5ed75110b127c79ce50854f45229bb80f5fe144e75",
-  "notes": "1) 修复一级导航「按到信号源/设置还要按确认」：焦点请求改到布局完成后执行，并给侧栏加按键兜底。\\n2) 扫码添加源收成一行文字，按遥控器确认才展开二维码。\\n3) 手机扫码填好并保存后直接同步到电视生效，不用再回电视端按保存。"
+  "sha256": "e97784e8701bb565a3de0832d2ae72abf793f38eb00010ad0758a56874e40adf",
+  "notes": "1) 设置→诊断新增视频码率显示，1080P 显糊能一眼看出是不是低码率源。\\n2) 播放画面左上角的遥控器操作提示改为 3.2 秒自动收起，不再常驻。"
 }
