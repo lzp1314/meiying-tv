@@ -1,10 +1,10 @@
 {
-  "versionCode": 39,
-  "versionName": "0.6.3",
-  "apk": "https://gitee.com/lzp-zl/meiying-tv/releases/download/v0.6.3/iptv-player-0.6.3.apk",
+  "versionCode": 40,
+  "versionName": "0.6.4",
+  "apk": "https://gitee.com/lzp-zl/meiying-tv/releases/download/v0.6.4/iptv-player-0.6.4.apk",
   "apkFallback": [
-    "https://github.com/lzp1314/meiying-tv/releases/download/v0.6.3/iptv-player-0.6.3.apk"
+    "https://github.com/lzp1314/meiying-tv/releases/download/v0.6.4/iptv-player-0.6.4.apk"
   ],
-  "sha256": "e97784e8701bb565a3de0832d2ae72abf793f38eb00010ad0758a56874e40adf",
-  "notes": "1) 设置→诊断新增视频码率显示，1080P 显糊能一眼看出是不是低码率源。\\n2) 播放画面左上角的遥控器操作提示改为 3.2 秒自动收起，不再常驻。"
+  "sha256": "970393cdbef26e8e06cc8d38c70f31c497523856eec54320063c562fc2f8a562",
+  "notes": "修复电视桌面出现一大一小两个魅影TV图标：TV/手机启动入口合并为同一个组件，桌面只显示一个图标。"
 }
