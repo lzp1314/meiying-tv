@@ -264,3 +264,12 @@ fi
 #    表现就是「明明发版了，检查更新却说已是最新」。
 load_expect
 verify_mirrors
+
+# 8. 清理旧版本：只保留本次发布的版本，删掉其余 Release 与 tag
+#    代价：历史 APK 下载链接会失效，无法回滚到旧版。
+#    需要保留历史时，发布前设 KEEP_ONLY_LATEST=0 跳过这一步。
+if [ "${KEEP_ONLY_LATEST:-1}" = "1" ]; then
+  echo ""
+  echo "=== 清理 Gitee 旧版本，只保留 ${TAG} ==="
+  python release/cleanup_old.py --platform gitee --keep "$TAG" --token "$TOKEN"
+fi

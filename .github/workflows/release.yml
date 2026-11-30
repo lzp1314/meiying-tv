@@ -121,6 +121,16 @@ jobs:
               --target "$GITHUB_SHA"
           fi
 
+      # 只保留最新版本：代价是历史 APK 下载链接失效，无法回滚到旧版。
+      # 需要保留历史时，删掉这一步即可（或加 input 开关）。
+      - name: 清理旧版本，只保留最新
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 release/cleanup_old.py --platform github \
+            --keep "v${{ steps.ver.outputs.version }}" --token "$GH_TOKEN"
+
       - name: 输出结果
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
