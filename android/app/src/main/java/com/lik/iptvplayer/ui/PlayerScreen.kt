@@ -69,6 +69,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -1011,13 +1012,25 @@ fun PlayerScreen(
     // 打开侧栏时用 trigger 把焦点明确拉到「当前页」的导航项（第四点：光标停在当前项）。
     // 切页本身由导航项的 onFocusChanged 驱动，不在这里干预。
     var lobbyNavFocusTrigger by remember { mutableStateOf(0) }
+    val focusManager = LocalFocusManager.current
     LaunchedEffect(panel) {
-        if (panel == Panel.Lobby) lobbyNavFocusTrigger++
+        if (panel == Panel.Lobby) {
+            lobbyNavFocusTrigger++
+        } else {
+            // 0.6.5：关闭侧栏时主动清焦点。否则焦点残留在导航项上，
+            // 下次打开时那一项的 onFocusChanged 会先把 tab 拽回旧页，
+            // 覆盖掉 openLobby 指定的目标页（表现为「停在设置、不回频道」）。
+            focusManager.clearFocus()
+        }
     }
 
-    // 呼出侧栏：菜单键 / 左键都走这里，默认落在频道页。
-    fun openLobby(tab: LobbyTab = LobbyTab.Channels) {
-        lobbyTab = tab
+    // 呼出侧栏，默认落点按设备区分：
+    // - 电视端（菜单键/左键）：固定回频道页。频道是遥控器最高频目标，设置是低频分支；
+    //   记住上次页会让「上次在设置、这次想换台」多一次横移，不符合遥控器直觉。
+    // - 手机端（点屏幕 / 若接蓝牙遥控）：保持上次停留的页，触屏没有明确的「回频道」语义。
+    // 出错界面、无源、换台按钮等要明确跳某页时，显式传 tab 覆盖默认值。
+    fun openLobby(tab: LobbyTab? = null) {
+        lobbyTab = tab ?: if (isTv) LobbyTab.Channels else lobbyTab
         panel = Panel.Lobby
     }
 
@@ -1192,19 +1205,11 @@ fun PlayerScreen(
             Box(
                 Modifier.fillMaxSize().pointerInput(Unit) {
                     detectPlayerGestures(
-                        onTap = { pos ->
-                            when {
-                                // 点屏幕任意位置都出同一套侧栏：左边落频道页，右边落设置页。
-                                // 齿轮两步已取消——用户反馈多余，直接点更快。
-                                pos.x < size.width / 2f -> {
-                                    lobbyTab = LobbyTab.Channels
-                                    panel = Panel.Lobby
-                                }
-                                else -> {
-                                    lobbyTab = LobbyTab.Settings
-                                    panel = Panel.Lobby
-                                }
-                            }
+                        onTap = {
+                            // 0.6.5：点屏幕任意位置都打开侧栏，并停在上次离开的页，
+                            // 不再按左右位置分区（此前点右半屏强制落设置，是「总停在设置」的直接原因）。
+                            // 真正要跳到指定页的场合（出错、无源、换台按钮）由 openLobby(tab) 显式指定。
+                            panel = Panel.Lobby
                         },
                         onDoubleTap = { togglePause() },
                         onDragStart = { _ ->
