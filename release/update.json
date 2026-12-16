@@ -1,10 +1,10 @@
 {
-  "versionCode": 40,
-  "versionName": "0.6.4",
-  "apk": "https://gitee.com/lzp-zl/meiying-tv/releases/download/v0.6.4/iptv-player-0.6.4.apk",
+  "versionCode": 41,
+  "versionName": "0.6.5",
+  "apk": "https://gitee.com/lzp-zl/meiying-tv/releases/download/v0.6.5/iptv-player-0.6.5.apk",
   "apkFallback": [
-    "https://github.com/lzp1314/meiying-tv/releases/download/v0.6.4/iptv-player-0.6.4.apk"
+    "https://github.com/lzp1314/meiying-tv/releases/download/v0.6.5/iptv-player-0.6.5.apk"
   ],
-  "sha256": "970393cdbef26e8e06cc8d38c70f31c497523856eec54320063c562fc2f8a562",
-  "notes": "修复电视桌面出现一大一小两个魅影TV图标：TV/手机启动入口合并为同一个组件，桌面只显示一个图标。"
+  "sha256": "9819268924b7d0cf2dfb3cd47b877aed0788aaf6033d9948603ad5c74f6115f9",
+  "notes": "1) 手机端侧栏记住上次停留的页，点屏幕不再强制落设置。\\n2) 电视端按菜单键固定回频道页，再左右选设置。\\n3) 修焦点残留：关侧栏时清焦点，避免下次打开被拽回旧页。"
 }
